@@ -25,7 +25,6 @@ COPY assets ./assets
 
 # 数据目录：SQLite + 每任务产物；生产环境请挂载持久卷到 /data
 RUN mkdir -p /data/jobs /data/assets
-VOLUME ["/data"]
 
 EXPOSE 8000
 
