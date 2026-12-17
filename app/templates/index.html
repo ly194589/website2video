@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>website2video · 网页转口播视频</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">w2v</div>
+      <div class="brand-text">
+        <strong>website2video</strong>
+        <span>网页 → 口播短视频 · v{{ version }}</span>
+      </div>
+    </div>
+    <div class="env" id="env">
+      <span class="env-item">环境检测中…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card hero">
+      <div class="hero-copy">
+        <h1>把一个链接，变成一条 16:9 口播视频</h1>
+        <p>抓取正文 → 生成脚本 → 合成语音与字幕 → 烧录人物占位 → 导出 MP4。每个阶段的产物都会落盘，可以单独重跑。</p>
+      </div>
+
+      <form id="create-form" class="create-form">
+        <div class="field url-field">
+          <label for="url">网页链接</label>
+          <input id="url" name="url" type="text" placeholder="https://example.com/article" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="target">目标时长</label>
+          <select id="target">
+            <option value="30">30 秒</option>
+            <option value="60" selected>60 秒</option>
+            <option value="90">90 秒</option>
+            <option value="120">120 秒</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="voice">音色（edge-tts）</label>
+          <select id="voice">
+            <option value="">默认（按语种自动）</option>
+            <optgroup label="中文">
+              <option value="zh-CN-XiaoxiaoNeural">晓晓 · 女声</option>
+              <option value="zh-CN-YunxiNeural">云希 · 男声</option>
+              <option value="zh-CN-XiaoyiNeural">晓伊 · 女声</option>
+              <option value="zh-CN-YunjianNeural">云健 · 男声</option>
+            </optgroup>
+            <optgroup label="English">
+              <option value="en-US-AriaNeural">Aria · Female</option>
+              <option value="en-US-GuyNeural">Guy · Male</option>
+              <option value="en-US-JennyNeural">Jenny · Female</option>
+            </optgroup>
+          </select>
+        </div>
+        <button type="submit" id="submit-btn">生成视频</button>
+      </form>
+      <div class="form-hint" id="form-hint">提交后可在下方查看每个阶段的进度与产物；语音服务不可用时会直接报错并给出诊断，静音音轨需显式选择 silent 模式。</div>
+    </section>
+
+    <div class="jobs-head">
+      <h2>任务列表</h2>
+      <button class="ghost" id="refresh">刷新</button>
+    </div>
+    <section id="jobs" class="jobs">
+      <div class="empty">还没有任务，先在上方粘贴一个链接吧。</div>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

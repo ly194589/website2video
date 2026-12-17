@@ -1,6 +1,6 @@
-.env
-out/
-node_modules/
-__pycache__/
 .venv/
+__pycache__/
+*.pyc
+data/
+assets/generated/
 .DS_Store
