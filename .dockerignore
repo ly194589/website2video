@@ -1,0 +1,12 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+data
+docs
+.env
+README.md
+NOTES.md
+AGENTS.md
+CLAUDE.md

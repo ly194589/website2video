@@ -27,9 +27,24 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 打开 http://localhost:8000 ：粘贴链接、选时长和音色 → 生成视频 → 查看阶段进度 → 预览/下载 MP4。
 数据库与产物都在 `data/`（SQLite + 每任务一个目录），删除 `data/` 即可重置。
 
+## 部署（容器）
+
+本服务依赖 FFmpeg（libx264 / libass）、中文字体、可写的本地磁盘和进程内后台队列，因此按容器部署，不使用 Vercel Serverless。`Dockerfile` 已装好运行时依赖，镜像内数据目录固定为 `/data`。
+
+```bash
+cp .env.example .env               # 填模型配置；不要提交 .env
+docker compose up -d --build
+curl -s localhost:8000/api/meta    # 应返回 ffmpeg.available=true
+```
+
+- **持久化**：`/data` 存放 SQLite 与每个任务的产物，生产环境必须挂载持久卷；不挂载时重启会丢失任务记录与成品。
+- **端口**：读取 `$PORT`（默认 8000）。前端页面、API、`/files` 成品下载由同一个进程提供，**同源，无需配置接口地址**。放在 Nginx / 自定义域名后时，把 `/`、`/api/*`、`/files/*`、`/static/*` 反代到该端口即可。
+- **平台**：Railway 可直接识别 `Dockerfile`，Volume 挂到 `/data`；Render 选 Docker，Persistent Disk 需 Starter 及以上；Fly.io 先用 `fly volumes create` 建卷再挂到 `/data`。1080p 渲染建议内存 ≥ 1GB。
+- **环境变量**：见 `.env.example` 与下一节表格；`W2V_LLM_API_KEY` 只在平台后台注入。
+
 ## 配置（全部从环境变量读取）
 
-没有 `.env` 自动加载，也不把密钥写进仓库；用 shell `export`、`run.sh` 或进程管理器注入。
+`.env` 不会被应用自身加载，只用于 `docker compose`（`env_file`）；手工运行时用 shell `export`、`run.sh` 或进程管理器注入。密钥不要写进仓库。
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
